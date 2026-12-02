@@ -14,6 +14,7 @@ Static website for EPS Sports Academy, Kuala Lumpur. Plain HTML, CSS and JavaScr
 | `hero-film.mp4`, `hero-film-mobile.mp4`, `hero-poster.jpg` | Home page film (wide, phone, still) |
 | `_headers`, `_redirects` | Read by Cloudflare: caching, security headers, old links |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare deploy settings |
+| `worker.js` | Serves the videos in parts so they play in Safari |
 
 ## Colours
 
