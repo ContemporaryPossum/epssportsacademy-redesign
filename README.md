@@ -18,7 +18,7 @@ Static website for EPS Sports Academy, Kuala Lumpur. Plain HTML, CSS and JavaScr
 
 ## Colours
 
-Green `#00723c`, deep green `#00502a`, yellow `#fcde12`, white, and black `#111411` for text. The colours are set at the top of `styles.css`.
+Deep green `#194d30`, green `#1f623c`, logo green `#95bb3a`, pale green page `#eff6ea`, white boxes, and `#15281c` for text. No yellow. The colours are set at the top of `styles.css`.
 
 ## Publishing
 
