@@ -26,4 +26,4 @@ Every commit to `main` is deployed by Cloudflare with `npx wrangler deploy`.
 
 ## Images made with AI
 
-`basketball.jpg`, `street-dance.jpg` and the hero film were generated and stand in until real ones are available. To replace one, upload a file with the same name.
+`basketball.jpg` and the hero film were generated and stand in until real ones are available. To replace one, upload a file with the same name.

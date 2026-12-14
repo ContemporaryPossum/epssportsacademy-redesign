@@ -84,9 +84,6 @@
       football: { name: "Football", levels: GROUPS, portal: "2717b8870835108ca21f69f38fbaac47", cta: "Book football trial" },
       basketball: { name: "Basketball", levels: GROUPS, cta: "Arrange a trial" },
       swimming: { name: "Swimming", levels: [["Water Kiddies", 4, 6], ["Junior", 7, 11], ["Senior", 12, 16]], portal: "c1be734aea3b7e0c11adc3772ee6f77e", cta: "Book swimming trial" },
-      dance: { name: "Street Dance", levels: [["all levels", 4, 16]], cta: "Arrange a trial" },
-      ballet: { name: "Ballet", levels: [["all levels", 4, 16]], cta: "Arrange a trial" },
-      multi: { name: "Multisport", levels: [["", 3, 6]], cta: "Arrange a trial" },
       camp: { name: "Holiday Camp", levels: [["", 4, 12]] }
     };
     var out = $("[data-finder-result]", form), go = $("[data-finder-go]", form);
@@ -107,8 +104,6 @@
         return show(s.name + (level[0] ? ", " + level[0] : ""), ages + ", 1-hour weekly class", s.cta,
           s.portal ? PORTAL + s.portal : wa("Hi EPS! I'd like to arrange a " + s.name + " trial for my child (age " + age + ")."));
       }
-      if (s === SPORTS.multi) return show("Multisport is for ages 3–6", "At " + age + ", any other activity is open", "See all activities", "cca.html");
-      if (age < first) return show(s.name + " starts at age " + first, "Multisport is open from age 3", "Arrange Multisport trial", wa("Hi EPS! I'd like to arrange a Multisport trial for my child (age " + age + ")."));
       return show(s.name + " is for ages " + first + "–" + last, "Our CCA classes run up to age 16", "See all activities", "cca.html");
     };
     form.addEventListener("change", update);
