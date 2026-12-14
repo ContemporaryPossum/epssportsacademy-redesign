@@ -79,11 +79,11 @@
   /* ---------- Class finder ---------- */
   var form = $("[data-finder]");
   if (form) {
-    var GROUPS = [["Kiddie", 4, 6], ["Junior", 7, 11], ["Senior", 12, 16]];
+    var GROUPS = [["Kiddie", 4, 6], ["Junior", 7, 11], ["Teens", 12, 16]];
     var SPORTS = {
       football: { name: "Football", levels: GROUPS, portal: "2717b8870835108ca21f69f38fbaac47", cta: "Book football trial" },
       basketball: { name: "Basketball", levels: GROUPS, cta: "Arrange a trial" },
-      swimming: { name: "Swimming", levels: [["Water Kiddies", 4, 6], ["Junior", 7, 11], ["Senior", 12, 16]], portal: "c1be734aea3b7e0c11adc3772ee6f77e", cta: "Book swimming trial" },
+      swimming: { name: "Swimming", levels: [["Water Kiddies", 4, 6], ["Junior", 7, 11], ["Teens", 12, 16]], portal: "c1be734aea3b7e0c11adc3772ee6f77e", cta: "Book swimming trial" },
       camp: { name: "Holiday Camp", levels: [["", 4, 12]] }
     };
     var out = $("[data-finder-result]", form), go = $("[data-finder-go]", form);
