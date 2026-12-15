@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>
   document.documentElement.classList.add("js");
   try {
@@ -124,14 +124,14 @@
   <section class="hero" data-hero>
     <div class="hero-film">
       <video class="hero-video" muted loop playsinline autoplay preload="auto" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1">
-        <source src="hero-film-mobile.mp4?v=2" type="video/mp4" media="(max-width: 760px)">
-        <source src="hero-film.mp4?v=2" type="video/mp4">
+        <source src="hero-film-mobile.mp4?v=3" type="video/mp4" media="(max-width: 760px)">
+        <source src="hero-film.mp4?v=3" type="video/mp4">
       </video>
     </div>
     <div class="wrap hero-body">
       <h1 class="hero-title"><span class="pair"><span class="ln"><span>The love</span></span> <span class="ln"><span>of sports</span></span></span> <span class="pair"><span class="ln"><span>transforms</span></span> <span class="ln"><span>lives.</span></span></span></h1>
       <div class="hero-foot">
-        <p class="hero-lede">EPS Sports Academy runs CCA and holiday camps in Kuala Lumpur for ages 4 to 16, led by qualified, professionally trained coaches.</p>
+        <p class="hero-lede">EPS Sports Academy runs football, swimming and holiday camps in Kuala Lumpur for ages 4 to 16, led by qualified, professionally trained coaches.</p>
         <div class="btn-row">
           <a class="btn btn-leaf" href="cca.html#join">Book a trial class</a>
           <a class="btn btn-line-light" href="https://wa.me/60122326372?text=Hi%20EPS%20Sports%20Academy!" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> WhatsApp us</a>
@@ -150,9 +150,15 @@
           <label for="fi-sport">Activity</label>
           <div class="select"><select id="fi-sport" name="sport">
             <option value="football">Football</option>
-            <option value="basketball">Basketball</option>
             <option value="swimming">Swimming</option>
             <option value="camp">Holiday Camp</option>
+          </select><svg class="i"><use href="#i-chevron"/></svg></div>
+        </div>
+        <div class="finder-field finder-field--loc">
+          <label for="fi-loc">Location</label>
+          <div class="select"><select id="fi-loc" name="loc">
+            <option value="dpc">Desa Park City</option>
+            <option value="knewton">Knewton, Rawang</option>
           </select><svg class="i"><use href="#i-chevron"/></svg></div>
         </div>
         <div class="finder-field">
@@ -161,7 +167,7 @@
             <option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option>
           </select><svg class="i"><use href="#i-chevron"/></svg></div>
         </div>
-        <p class="finder-result" data-finder-result aria-live="polite"><strong>Football, Junior</strong><span>Ages 7⁠–⁠11, 1-hour weekly class</span></p>
+        <p class="finder-result" data-finder-result aria-live="polite"><strong>Football, Junior</strong><span>Ages 7⁠–⁠11, 1-hour weekly class at Desa Park City</span></p>
         <a class="btn btn-green" data-finder-go href="https://epssportsacademy.gymmasteronline.com/portal/membership/2717b8870835108ca21f69f38fbaac47" target="_blank" rel="noopener">Book football trial</a>
       </form>
     </div>
@@ -366,7 +372,7 @@
     </div>
     <div class="footer-grid">
       <div class="footer-about">
-        <p>A family-centric sports academy running structured, fun CCA and holiday camps for ages 4 to 16 since 2013.</p>
+        <p>A family-centric sports academy running structured, fun football, swimming and holiday camps for ages 4 to 16 since 2013.</p>
         <div class="socials">
           <a href="https://www.instagram.com/epssportsacademy/" target="_blank" rel="noopener" aria-label="EPS Sports Academy on Instagram"><svg class="i"><use href="#i-instagram"/></svg></a>
           <a href="https://www.facebook.com/epssportsacademy" target="_blank" rel="noopener" aria-label="EPS Sports Academy on Facebook"><svg class="i"><use href="#i-facebook"/></svg></a>
@@ -399,7 +405,6 @@
           <li><svg class="i"><use href="#i-whatsapp"/></svg><a href="https://wa.me/60122326372" target="_blank" rel="noopener">+60 12-232 6372</a></li>
           <li><svg class="i"><use href="#i-phone"/></svg><span><a href="tel:+60122056372">+60 12-205 6372</a><br><a href="tel:+60128906372">+60 12-890 6372</a></span></li>
           <li><svg class="i"><use href="#i-mail"/></svg><a href="mailto:info@epsacademy.com">info@epsacademy.com</a></li>
-          <li><svg class="i"><use href="#i-pin"/></svg><span>H-2-2, M Avenue, 1/38A Jalan Segambut Bahagia, 52200 Kuala Lumpur</span></li>
         </ul>
       </div>
     </div>
@@ -420,6 +425,6 @@
   </div>
 </div>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>
