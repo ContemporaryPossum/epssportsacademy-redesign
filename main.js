@@ -76,56 +76,28 @@
     }
   }
 
-  /* ---------- Class finder ---------- */
-  var form = $("[data-finder]");
-  if (form) {
-    var GROUPS = [["Kiddie", 4, 6], ["Junior", 7, 11], ["Teens", 12, 16]];
-    var SPORTS = {
-      football: { name: "Football", levels: GROUPS, locs: ["dpc", "knewton"], portal: "2717b8870835108ca21f69f38fbaac47", cta: "Book football trial" },
-      swimming: { name: "Swimming", levels: [["Water Kiddies", 4, 6], ["Junior", 7, 11], ["Teens", 12, 16]], locs: ["dpc", "fairview", "knewton", "tropicana"], portal: "c1be734aea3b7e0c11adc3772ee6f77e", cta: "Book swimming trial" },
-      camp: { name: "Holiday Camp", levels: [["", 4, 12]], locs: ["dpc", "knewton"] }
-    };
-    // [label in the dropdown, full name in the result]
-    var LOCS = {
-      dpc: ["Desa Park City", "Desa Park City"],
-      fairview: ["Fairview, Wangsa Maju", "Fairview International School, Wangsa Maju"],
-      knewton: ["Knewton, Rawang", "Knewton Global Schools, Rawang"],
-      tropicana: ["Tropicana, PJ", "Tropicana Golf & Country Club, PJ"]
-    };
-    var fillLocs = function (s) {
-      var sel = form.elements.loc, keep = sel.value;
-      if (sel.getAttribute("data-for") === form.elements.sport.value) return;
-      sel.innerHTML = "";
-      s.locs.forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = LOCS[k][0]; sel.appendChild(o); });
-      if (s.locs.indexOf(keep) > -1) sel.value = keep;
-      sel.setAttribute("data-for", form.elements.sport.value);
-    };
+  /* ---------- Class finders: one box per activity ---------- */
+  var SPORTS = {
+    football: { name: "Football", levels: [["Kiddie", 4, 6], ["Junior", 7, 11], ["Teens", 12, 16]], portal: "2717b8870835108ca21f69f38fbaac47" },
+    swimming: { name: "Swimming", levels: [["Water Kiddies", 4, 6], ["Junior", 7, 11], ["Teens", 12, 16]], portal: "c1be734aea3b7e0c11adc3772ee6f77e" }
+  };
+  $$("[data-finder]").forEach(function (form) {
+    var s = SPORTS[form.getAttribute("data-finder")];
+    if (!s) return;
     var out = $("[data-finder-result]", form), go = $("[data-finder-go]", form);
-    var show = function (title, sub, cta, href) {
-      $("strong", out).textContent = title;
-      $("span", out).textContent = sub;
-      go.textContent = cta;
-      go.setAttribute("href", href);
-      if (/^https/.test(href)) { go.target = "_blank"; go.rel = "noopener"; } else { go.removeAttribute("target"); go.removeAttribute("rel"); }
-    };
+    // Each location option's value is the venue's full name.
     var update = function () {
-      var s = SPORTS[form.elements.sport.value], age = +form.elements.age.value;
-      fillLocs(s);
-      var at = " at " + LOCS[form.elements.loc.value][1];
+      var age = +form.elements.age.value;
       var level = s.levels.filter(function (l) { return age >= l[1] && age <= l[2]; })[0];
-      var first = s.levels[0][1], last = s.levels[s.levels.length - 1][2];
-      if (level) {
-        var ages = "Ages " + level[1] + "–" + level[2];
-        if (s === SPORTS.camp) return show("Holiday Camp", ages + ", half or full day" + at, "See the next camp", "holiday-camp.html#next-camp");
-        return show(s.name + (level[0] ? ", " + level[0] : ""), ages + ", 1-hour weekly class" + at, s.cta,
-          s.portal ? PORTAL + s.portal : wa("Hi EPS! I'd like to arrange a " + s.name + " trial for my child (age " + age + ")" + at + "."));
-      }
-      return show(s.name + " is for ages " + first + "–" + last, "Our CCA classes run up to age 16", "See all activities", "cca.html");
+      if (!level) return;
+      $("strong", out).textContent = s.name + ", " + level[0];
+      $("span", out).textContent = "Ages " + level[1] + "–" + level[2] + ", 1-hour weekly class at " + form.elements.loc.value;
+      go.setAttribute("href", PORTAL + s.portal);
     };
     form.addEventListener("change", update);
     form.addEventListener("submit", function (e) { e.preventDefault(); go.click(); });
     update();
-  }
+  });
 
   /* ---------- Activity panels ---------- */
   $$("[data-panels]").forEach(function (wrap) {

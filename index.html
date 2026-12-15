@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>
   document.documentElement.classList.add("js");
   try {
@@ -141,34 +141,46 @@
     <button class="film-toggle" type="button" data-film-toggle aria-label="Pause background video"><svg class="i"><use href="#i-pause"/></svg></button>
   </section>
 
-  <!-- ===== Class finder ===== -->
-  <section class="finder" aria-labelledby="finder-title">
-    <div class="wrap">
-      <form class="finder-bar" data-finder>
-        <h2 class="finder-title" id="finder-title">Find a class</h2>
+  <!-- ===== Class finders: one box per activity ===== -->
+  <section class="finder" aria-label="Find a class">
+    <div class="wrap finder-stack">
+      <form class="finder-bar" data-finder="football" aria-labelledby="fb-title">
+        <h2 class="finder-title" id="fb-title"><span>Football</span></h2>
         <div class="finder-field">
-          <label for="fi-sport">Activity</label>
-          <div class="select"><select id="fi-sport" name="sport">
-            <option value="football">Football</option>
-            <option value="swimming">Swimming</option>
-            <option value="camp">Holiday Camp</option>
-          </select><svg class="i"><use href="#i-chevron"/></svg></div>
-        </div>
-        <div class="finder-field finder-field--loc">
-          <label for="fi-loc">Location</label>
-          <div class="select"><select id="fi-loc" name="loc">
-            <option value="dpc">Desa Park City</option>
-            <option value="knewton">Knewton, Rawang</option>
+          <label for="fb-loc">Location</label>
+          <div class="select"><select id="fb-loc" name="loc">
+            <option value="Desa Park City">Desa Park City</option>
+            <option value="Knewton Global Schools, Rawang">Knewton, Rawang</option>
           </select><svg class="i"><use href="#i-chevron"/></svg></div>
         </div>
         <div class="finder-field">
-          <label for="fi-age">Child's age</label>
-          <div class="select"><select id="fi-age" name="age">
+          <label for="fb-age">Child's age</label>
+          <div class="select"><select id="fb-age" name="age">
             <option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option>
           </select><svg class="i"><use href="#i-chevron"/></svg></div>
         </div>
         <p class="finder-result" data-finder-result aria-live="polite"><strong>Football, Junior</strong><span>Ages 7⁠–⁠11, 1-hour weekly class at Desa Park City</span></p>
         <a class="btn btn-green" data-finder-go href="https://epssportsacademy.gymmasteronline.com/portal/membership/2717b8870835108ca21f69f38fbaac47" target="_blank" rel="noopener">Book football trial</a>
+      </form>
+      <form class="finder-bar" data-finder="swimming" aria-labelledby="sw-title">
+        <h2 class="finder-title" id="sw-title"><span>Swimming</span></h2>
+        <div class="finder-field">
+          <label for="sw-loc">Location</label>
+          <div class="select"><select id="sw-loc" name="loc">
+            <option value="Desa Park City">Desa Park City</option>
+            <option value="Fairview International School, Wangsa Maju">Fairview, Wangsa Maju</option>
+            <option value="Knewton Global Schools, Rawang">Knewton, Rawang</option>
+            <option value="Tropicana Golf &amp; Country Club, PJ">Tropicana, PJ</option>
+          </select><svg class="i"><use href="#i-chevron"/></svg></div>
+        </div>
+        <div class="finder-field">
+          <label for="sw-age">Child's age</label>
+          <div class="select"><select id="sw-age" name="age">
+            <option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option>
+          </select><svg class="i"><use href="#i-chevron"/></svg></div>
+        </div>
+        <p class="finder-result" data-finder-result aria-live="polite"><strong>Swimming, Junior</strong><span>Ages 7⁠–⁠11, 1-hour weekly class at Desa Park City</span></p>
+        <a class="btn btn-green" data-finder-go href="https://epssportsacademy.gymmasteronline.com/portal/membership/c1be734aea3b7e0c11adc3772ee6f77e" target="_blank" rel="noopener">Book swimming trial</a>
       </form>
     </div>
   </section>
@@ -425,6 +437,6 @@
   </div>
 </div>
 
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
